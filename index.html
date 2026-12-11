@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wondama Explorer | Wisata Alam & Budaya Teluk Wondama, Papua Barat</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display untuk kesan modern dan berbudaya -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wondama: {
+                            deep: '#0A4D68',      // Biru Laut Dalam Teluk Cenderawasih
+                            tosca: '#088395',     // Biru Toska Lagun
+                            light: '#05BFDB',     // Aksen Air Jernih
+                            forest: '#1A5319',    // Hijau Hutan Pegunungan Wondiboy
+                            gold: '#E5A93B',      // Emas Bulu Cenderawasih
+                            sand: '#FAF8F5',      // Pasir Hangat Pantai
+                            dark: '#0F172A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar & Animasi Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #088395;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0A4D68;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(10, 77, 104, 0.45) 0%, rgba(10, 35, 48, 0.85) 100%);
+        }
+
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(10, 77, 104, 0.12), 0 10px 10px -5px rgba(10, 77, 104, 0.06);
+        }
+
+        /* Fallback gradien jika gambar gagal dimuat */
+        .img-fallback-ocean {
+            background: linear-gradient(135deg, #0A4D68 0%, #088395 100%);
+        }
+        .img-fallback-forest {
+            background: linear-gradient(135deg, #1A5319 0%, #0A4D68 100%);
+        }
+        .img-fallback-culture {
+            background: linear-gradient(135deg, #7C2D12 0%, #E5A93B 100%);
+        }
+
+        /* Transisi Filter Kartu */
+        .dest-card {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .dest-card.hidden-card {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-wondama-sand text-slate-800 font-sans antialiased selection:bg-wondama-tosca selection:text-white">
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-wondama-deep/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Operator Wisata Lokal -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-wondama-gold to-amber-600 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block font-serif font-bold text-xl tracking-wide text-white leading-none">WONDAMA</span>
+                        <span class="block text-[11px] font-medium tracking-[0.2em] text-wondama-gold uppercase mt-0.5">Local Tour & Eco-Guide</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-white/90">
+                    <a href="#tentang" class="hover:text-wondama-gold transition-colors">Tentang Wondama</a>
+                    <a href="#destinasi" class="hover:text-wondama-gold transition-colors">Destinasi</a>
+                    <a href="#paket" class="hover:text-wondama-gold transition-colors">Paket Wisata</a>
+                    <a href="#panduan" class="hover:text-wondama-gold transition-colors">Panduan Akses</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-wondama-gold hover:bg-amber-500 text-slate-950 font-semibold transition-all shadow-md hover:shadow-lg">
+                        Reservasi Trip
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-wondama-deep border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Tentang Wondama</a>
+            <a href="#destinasi" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Destinasi Alam & Budaya</a>
+            <a href="#paket" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Paket Wisata Lokal</a>
+            <a href="#panduan" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Panduan Perjalanan</a>
+            <div class="pt-2">
+                <a href="#kontak" class="mobile-link block text-center w-full py-3 rounded-xl bg-wondama-gold text-slate-950 font-bold shadow-md">
+                    Hubungi Pemandu Lokal
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden img-fallback-ocean">
+        <!-- Background Image Teluk Tropis -->
+        <img 
+            src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=2000&q=80" 
+            alt="Panorama Kepulauan Tropis Teluk Wondama Papua Barat" 
+            onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-[pulse_20s_ease-in-out_infinite]"
+        >
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <!-- Konten Utama Hero -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white py-16">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-medium text-wondama-gold mb-6">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span>Kabupaten Teluk Wondama • Papua Barat</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight mb-6 drop-shadow-sm">
+                Tanah Peradaban Orang Papua &amp; <span class="text-wondama-gold italic">Surga Tersembunyi</span> di Cenderawasih
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-slate-100/90 font-light leading-relaxed mb-10">
+                Jelajahi jejak sejarah suci Bukit Aitumeri, berenang bersama hiu paus yang ramah, serta selami kekayaan terumbu karang perawan di jantung Taman Nasional Teluk Cenderawasih bersama pemandu lokal asli Wondama.
+            </p>
+
+            <!-- Tombol CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#destinasi" class="w-full sm:w-auto px-8 py-4 rounded-full bg-wondama-gold hover:bg-amber-400 text-slate-950 font-bold text-base transition-all shadow-xl hover:shadow-amber-500/25 flex items-center justify-center gap-2.5">
+                    <span>Jelajahi Destinasi</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#paket" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-suitcase-rolling text-wondama-gold"></i>
+                    <span>Lihat Paket Wisata</span>
+                </a>
+            </div>
+
+            <!-- Statistik Singkat -->
+            <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-16 pt-8 border-t border-white/15 text-center">
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-wondama-gold">1925</p>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1">Tonggak Peradaban Aitumeri</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-wondama-gold">1,45 Juta</p>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1">Hektare Kawasan TNTC</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl font-bold text-wondama-gold">100%</p>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1">Pemandu Lokal &amp; Ekowisata</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. TENTANG TELUK WONDAMA ==================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-wondama-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Visual Kiri -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/5] img-fallback-ocean">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Terumbu karang sehat di Taman Nasional Teluk Cenderawasih"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                            <div class="p-5 rounded-2xl bg-wondama-deep text-white shadow-lg">
+                                <i class="fa-solid fa-landmark text-wondama-gold text-2xl mb-2"></i>
+                                <h4 class="font-serif font-bold text-lg">Batu Peradaban</h4>
+                                <p class="text-xs text-slate-200 mt-1 leading-relaxed">Tempat lahirnya aksara, pendidikan modern, dan lagu kebangsaan orang Papua oleh Dominee I.S. Kijne.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="p-5 rounded-2xl bg-wondama-forest text-white shadow-lg">
+                                <i class="fa-solid fa-leaf text-wondama-gold text-2xl mb-2"></i>
+                                <h4 class="font-serif font-bold text-lg">Konservasi Adat</h4>
+                                <p class="text-xs text-slate-200 mt-1 leading-relaxed">Kearifan lokal <em>Sasi Laut</em> menjaga ekosistem laut dan hutan hujan Wondiboy tetap lestari.</p>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/5] img-fallback-forest">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Hutan hujan tropis dan pegunungan Wondiboy Papua Barat"
+                                    onerror="this.style.display='none'"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Narasi Kanan -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-wondama-tosca/10 text-wondama-deep font-semibold text-xs uppercase tracking-wider">
+                        Mengenal Teluk Wondama
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                        Harmoni Sejarah Suci, Laut Biru, dan Rimba Cenderawasih
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Terletak di bagian leher burung Pulau Papua, <strong>Kabupaten Teluk Wondama</strong> dengan ibu kota Wasior bukan sekadar destinasi eksotis—ia adalah jantung spiritual dan sejarah bagi masyarakat Papua. Di <strong>Bukit Aitumeri, Miei</strong>, pada tahun 1925, benih peradaban modern dan pendidikan orang Papua pertama kali ditanamkan.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Selain nilai historisnya, wilayah perairan Wondama merupakan bagian utama dari <strong>Taman Nasional Teluk Cenderawasih (TNTC)</strong>—taman nasional laut terluas di Indonesia yang menjadi rumah bagi ratusan spesies terumbu karang purba, penyu, serta kemunculan hiu paus (<em>Whale Shark</em>) sepanjang tahun.
+                    </p>
+
+                    <!-- Highlight Pilar Pelaku Wisata Lokal -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-wondama-tosca/15 text-wondama-tosca flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-handshake-angle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Pemberdayaan Masyarakat Adat</h4>
+                                <p class="text-xs text-slate-500 mt-1">Setiap perjalanan melibatkan pemandu lokal, motoris perahu, dan mama-mama pengrajin noken.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-wondama-forest/15 text-wondama-forest flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-shield-heart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Wisata Bertanggung Jawab</h4>
+                                <p class="text-xs text-slate-500 mt-1">Kami mematuhi protokol interaksi satwa liar (hiu paus &amp; cenderawasih) serta hukum adat setempat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KATALOG DESTINASI (DENGAN FILTER) ==================== -->
+    <section id="destinasi" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Section -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-wondama-gold/20 text-amber-800 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Eksplorasi Keajaiban Wondama
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+                    Destinasi Alam &amp; Budaya Unggulan
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Pilih kategori di bawah untuk menelusuri kekayaan bahari Teluk Cenderawasih, rimba pegunungan Wondiboy, hingga situs warisan leluhur Wondama.
+                </p>
+            </div>
+
+            <!-- Tombol Filter Interaktif -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12" role="tablist" aria-label="Filter Kategori Wisata">
+                <button onclick="filterDestinations('all', this)" class="filter-btn active px-6 py-3 rounded-full text-sm font-semibold transition-all bg-wondama-deep text-white shadow-md">
+                    Semua Destinasi (6)
+                </button>
+                <button onclick="filterDestinations('alam', this)" class="filter-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <i class="fa-solid fa-water mr-1.5 text-wondama-tosca"></i>Wisata Alam &amp; Bahari
+                </button>
+                <button onclick="filterDestinations('budaya', this)" class="filter-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <i class="fa-solid fa-monument mr-1.5 text-amber-600"></i>Wisata Budaya &amp; Sejarah
+                </button>
+            </div>
+
+            <!-- Grid Kartu Destinasi -->
+            <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1. Situs Sejarah Bukit Aitumeri (Miei) -->
+                <article class="dest-card card-hover bg-wondama-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="budaya">
+                    <div class="relative h-60 overflow-hidden img-fallback-culture">
+                        <img 
+                            src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=900&q=80" 
+                            alt="Pemandangan Bukit Hijau dan Teluk dari Situs Sejarah Aitumeri Miei"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-amber-600/95 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                Budaya &amp; Sejarah
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot text-wondama-gold mr-1"></i> Miei, Wasior
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+                                Situs Sejarah Bukit Aitumeri (Miei)
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Tonggak peradaban dan pendidikan modern Tanah Papua tempat Dominee I.S. Kijne mendirikan sekolah guru pada 25 Oktober 1925. Terdapat "Batu Peradaban" bersejarah dengan panorama teluk yang menenangkan.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500"><i class="fa-regular fa-clock mr-1"></i> 15 Menit dari Wasior</span>
+                            <button onclick="openDetailModal('aitumeri')" class="text-sm font-bold text-wondama-deep hover:text-wondama-tosca flex items-center gap-1">
+                                Detail <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. TNTC & Pulau Rumberpon -->
+                <article class="dest-card card-hover bg-wondama-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden img-fallback-ocean">
+                        <img 
+                            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" 
+                            alt="Pantai pasir putih dan laut jernih Pulau Rumberpon TNTC"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-wondama-tosca/95 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                Alam &amp; Bahari
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot text-wondama-gold mr-1"></i> Pulau Rumberpon, TNTC
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+                                Taman Nasional Teluk Cenderawasih &amp; Pulau Rumberpon
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Surga terumbu karang dengan garis pantai pasir putih panjang, padang lamun, hutan mangrove, serta savana tempat pengamatan rusa liar dan burung cenderawasih di alam bebas.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-ship mr-1"></i> Speedboat dari Wasior</span>
+                            <button onclick="openDetailModal('rumberpon')" class="text-sm font-bold text-wondama-deep hover:text-wondama-tosca flex items-center gap-1">
+                                Detail <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Wisata Hiu Paus (Whale Shark) -->
+                <article class="dest-card card-hover bg-wondama-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden img-fallback-ocean">
+                        <img 
+                            src="https://images.unsplash.com/photo-1560275619-4662e36fa65c?auto=format&fit=crop&w=900&q=80" 
+                            alt="Berenang bersama Hiu Paus Whale Shark di Perairan Wondama Kwatisore"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-wondama-tosca/95 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                Alam &amp; Bahari
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot text-wondama-gold mr-1"></i> Perairan Kwatisore / Wondama
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+                                Wisata Hiu Paus (Whale Shark) Wondama
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Pengalaman langka berenang dan snorkeling bersama raksasa laut ramah (<em>Rhincodon typus</em>) yang muncul di sekitar bagan nelayan tradisional dalam air biru kristal sepanjang tahun.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-person-swimming mr-1"></i> Snorkeling &amp; Diving</span>
+                            <button onclick="openDetailModal('whaleshark')" class="text-sm font-bold text-wondama-deep hover:text-wondama-tosca flex items-center gap-1">
+                                Detail <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Pulau Roswar & Pulau Nusrowi -->
+                <article class="dest-card card-hover bg-wondama-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden img-fallback-ocean">
+                        <img 
+                            src="https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=900&q=80" 
+                            alt="Keindahan bawah laut dan gugusan pulau kecil Roswar dan Nusrowi"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-wondama-tosca/95 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                Alam &amp; Bahari
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot text-wondama-gold mr-1"></i> Gugusan Roswar - Nusrowi
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+                                Pulau Roswar &amp; Pulau Nusrowi
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Gugusan pulau eksotis dengan taman laut yang masih perawan. Menawarkan dinding karang vertikal (<em>wall diving</em>), ikan warna-warni, serta ketenangan pulau tropis jauh dari keramaian.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-water mr-1"></i> Ekowisata Bahari</span>
+                            <button onclick="openDetailModal('roswar')" class="text-sm font-bold text-wondama-deep hover:text-wondama-tosca flex items-center gap-1">
+                                Detail <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Air Terjun Wosimi & Pegunungan Wondiboy -->
+                <article class="dest-card card-hover bg-wondama-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden img-fallback-forest">
+                        <img 
+                            src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=900&q=80" 
+                            alt="Air terjun alami di tengah hutan lindung Pegunungan Wondiboy"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-wondama-forest/95 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                Alam &amp; Ekowisata Hutan
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot text-wondama-gold mr-1"></i> Cagar Alam Wondiboy
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+                                Air Terjun Wosimi &amp; Hutan Lindung Pegunungan Wondiboy
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Petualangan trekking menembus hutan hujan tropis dataran rendah menuju kesegaran Air Terjun Wosimi, sekaligus habitat asli burung Cenderawasih Kuning Kecil dan kanguru pohon.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-person-hiking mr-1"></i> Trekking &amp; Birdwatching</span>
+                            <button onclick="openDetailModal('wondiboy')" class="text-sm font-bold text-wondama-deep hover:text-wondama-tosca flex items-center gap-1">
+                                Detail <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Kampung Adat & Budaya Wondama -->
+                <article class="dest-card card-hover bg-wondama-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="budaya">
+                    <div class="relative h-60 overflow-hidden img-fallback-culture">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80" 
+                            alt="Seni ukir kayu, noken, dan tradisi budaya masyarakat adat Wondama"
+                            onerror="this.style.display='none'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-amber-600/95 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                Budaya &amp; Kearifan Lokal
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot text-wondama-gold mr-1"></i> Kampung Adat Wondama
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-slate-900 mb-2">
+                                Kampung Adat &amp; Tradisi Budaya Wondama
+                            </h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Saksikan kemeriahan Tarian Tumbu Tanah (Dansa Tumbuh Tanah), seni ukiran kayu khas pesisir, anyaman noken serat kulit kayu, serta tradisi konservasi adat <em>Sasi Laut</em>.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500"><i class="fa-solid fa-masks-theater mr-1"></i> Interaksi Masyarakat Adat</span>
+                            <button onclick="openDetailModal('budaya')" class="text-sm font-bold text-wondama-deep hover:text-wondama-tosca flex items-center gap-1">
+                                Detail <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PAKET OPEN TRIP & PRIVATE TOUR ==================== -->
+    <section id="paket" class="py-20 lg:py-28 bg-wondama-deep text-white relative overflow-hidden">
+        <!-- Dekorasi Latar Halus -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-wondama-tosca/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-wondama-gold/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-wondama-gold font-semibold text-xs uppercase tracking-wider mb-3">
+                    Layanan Operator Wisata Lokal
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Paket Open Trip &amp; Private Tour
+                </h2>
+                <p class="text-slate-200 text-base sm:text-lg font-light">
+                    Dirancang langsung oleh putra-putri asli Teluk Wondama dengan standar keselamatan laut, perizinan taman nasional lengkap, dan pengalaman autentik.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+                <!-- Paket 1: 3H2M -->
+                <div class="bg-white text-slate-800 rounded-3xl p-8 shadow-xl flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-wondama-tosca/15 text-wondama-deep text-xs font-bold">
+                                3 Hari 2 Malam
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Min. 4 Peserta</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">
+                            Napak Tilas Peradaban &amp; Bahari
+                        </h3>
+                        <p class="text-sm text-slate-500 mb-6">
+                            Rute: Wasior • Bukit Aitumeri • Pulau Rumberpon
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-wondama-sand mb-6">
+                            <span class="text-xs text-slate-500 block">Mulai dari</span>
+                            <span class="font-serif text-3xl font-bold text-wondama-deep">Rp 3.850.000</span>
+                            <span class="text-xs text-slate-500"> / orang</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-tosca mt-1"></i>
+                                <span>Ziarah sejarah Batu Peradaban Aitumeri &amp; Museum</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-tosca mt-1"></i>
+                                <span>Island hopping &amp; snorkeling di Pulau Rumberpon</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-tosca mt-1"></i>
+                                <span>Penginapan (1M Hotel Wasior + 1M Homestay Pulau)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-tosca mt-1"></i>
+                                <span>Speedboat, alat snorkeling, makan &amp; pemandu lokal</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('Paket 3H2M Napak Tilas Peradaban & Bahari')" class="w-full py-3.5 px-6 rounded-xl bg-wondama-deep hover:bg-wondama-tosca text-white font-bold transition-colors shadow-md">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+                <!-- Paket 2: 4H3M (Terpopuler) -->
+                <div class="bg-gradient-to-b from-slate-900 to-slate-950 text-white rounded-3xl p-8 shadow-2xl border-2 border-wondama-gold relative flex flex-col justify-between card-hover">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-wondama-gold text-slate-950 text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">
+                        Paling Diminati • Best Seller
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="px-3 py-1 rounded-full bg-wondama-gold/20 text-wondama-gold text-xs font-bold">
+                                4 Hari 3 Malam
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Open / Private</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-2">
+                            Eksplorasi Surga TNTC &amp; Whale Shark
+                        </h3>
+                        <p class="text-sm text-slate-300 mb-6">
+                            Rute: Wasior • Kwatisore (Whale Shark) • Roswar • Aitumeri
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-white/10 border border-white/10 mb-6">
+                            <span class="text-xs text-slate-300 block">Mulai dari</span>
+                            <span class="font-serif text-3xl font-bold text-wondama-gold">Rp 5.650.000</span>
+                            <span class="text-xs text-slate-300"> / orang</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-gold mt-1"></i>
+                                <span>Berenang bersama Hiu Paus (Whale Shark) di bagan nelayan</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-gold mt-1"></i>
+                                <span>Snorkeling terumbu karang perawan Pulau Roswar &amp; Nusrowi</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-gold mt-1"></i>
+                                <span>Wisata sejarah Aitumeri &amp; penyambutan Tari Tumbu Tanah</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-gold mt-1"></i>
+                                <span>Termasuk SIMAKSI TNTC, dokumentasi underwater &amp; fullboard</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('Paket 4H3M Eksplorasi Surga TNTC & Whale Shark')" class="w-full py-3.5 px-6 rounded-xl bg-wondama-gold hover:bg-amber-400 text-slate-950 font-extrabold transition-colors shadow-lg">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+                <!-- Paket 3: Custom Ekowisata & Budaya -->
+                <div class="bg-white text-slate-800 rounded-3xl p-8 shadow-xl flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-wondama-forest/15 text-wondama-forest text-xs font-bold">
+                                Durasi Fleksibel
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Private Charter</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">
+                            Custom Ekowisata &amp; Riset Budaya
+                        </h3>
+                        <p class="text-sm text-slate-500 mb-6">
+                            Khusus Peneliti, Fotografer Satwa, Film Dokumenter &amp; Keluarga
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-wondama-sand mb-6">
+                            <span class="text-xs text-slate-500 block">Estimasi Biaya</span>
+                            <span class="font-serif text-2xl font-bold text-wondama-forest">Sesuai Rencana</span>
+                            <span class="text-xs text-slate-500 block mt-0.5">Konsultasi gratis itinerary</span>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-forest mt-1"></i>
+                                <span>Birdwatching Cenderawasih di Hutan Lindung Wondiboy</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-forest mt-1"></i>
+                                <span>Pendampingan izin adat, kepala suku &amp; balai taman nasional</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-forest mt-1"></i>
+                                <span>Sewa speedboat privat, porter hutan &amp; juru masak lapangan</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-wondama-forest mt-1"></i>
+                                <span>Jadwal fleksibel menyesuaikan penerbangan Susi Air / Pelni</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndScroll('Paket Custom Ekowisata & Budaya')" class="w-full py-3.5 px-6 rounded-xl bg-wondama-forest hover:bg-emerald-800 text-white font-bold transition-colors shadow-md">
+                        Pesan Paket Ini
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. GALERI & PANDUAN PERJALANAN PRAKTIS ==================== -->
+    <section id="panduan" class="py-20 lg:py-28 bg-wondama-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Sub-bagian Galeri Momen Wondama -->
+            <div class="mb-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-wondama-tosca/15 text-wondama-deep font-semibold text-xs uppercase tracking-wider mb-3">
+                            Galeri Visual Lapangan
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                            Potret Keindahan Teluk Wondama
+                        </h2>
+                    </div>
+                    <p class="text-slate-600 text-sm max-w-md">
+                        Dokumentasi atmosfer bahari, rimba tropis, dan kehangatan budaya masyarakat di pesisir Teluk Cenderawasih.
+                    </p>
+                </div>
+
+                <!-- Grid Galeri Responsif -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="col-span-2 row-span-2 relative rounded-3xl overflow-hidden group h-72 md:h-96 img-fallback-ocean shadow-md">
+                        <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1000&q=80" alt="Gugusan pulau tropis dan perairan biru Teluk Wondama" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-xs uppercase tracking-wider text-wondama-gold font-bold">Panorama TNTC</span>
+                                <h4 class="font-serif text-lg font-bold">Gugusan Pulau &amp; Lagun Jernih</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative rounded-3xl overflow-hidden group h-44 md:h-46 img-fallback-ocean shadow-md">
+                        <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=700&q=80" alt="Terumbu karang warna-warni di perairan Wondama" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold">Taman Karang Purba</span>
+                        </div>
+                    </div>
+                    <div class="relative rounded-3xl overflow-hidden group h-44 md:h-46 img-fallback-forest shadow-md">
+                        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=80" alt="Rimba hijau pegunungan Wondiboy" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold">Rimba Wondiboy</span>
+                        </div>
+                    </div>
+                    <div class="col-span-2 relative rounded-3xl overflow-hidden group h-44 md:h-46 img-fallback-culture shadow-md">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80" alt="Senja tenang di dermaga pesisir Wasior Teluk Wondama" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <div class="text-white">
+                                <span class="text-xs text-wondama-gold font-semibold">Pesisir Wasior</span>
+                                <h4 class="font-serif text-base font-bold">Senja Keemasan di Teluk Wondama</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-bagian Panduan Perjalanan Praktis -->
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-slate-200/80">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-wondama-deep/10 text-wondama-deep font-semibold text-xs uppercase tracking-wider mb-3">
+                        Informasi Penting Wisatawan
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                        Panduan Perjalanan ke Teluk Wondama
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Kolom 1: Akses Transportasi -->
+                    <div class="p-6 rounded-2xl bg-wondama-sand border border-slate-200/60">
+                        <div class="w-12 h-12 rounded-2xl bg-wondama-deep text-white flex items-center justify-center text-xl mb-5 shadow">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">Akses Transportasi ke Wasior</h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-plane text-wondama-tosca mt-1"></i>
+                                <span><strong>Jalur Udara:</strong> Pesawat perintis <em>Susi Air</em> dari Bandara Rendani (Manokwari) atau Nabire langsung menuju Bandara Wasior (±35–45 menit).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-ship text-wondama-tosca mt-1"></i>
+                                <span><strong>Jalur Laut:</strong> Kapal cepat (Express Bahari) atau Kapal PELNI (KM Sabuk Nusantara / KM Gunung Dempo) dari Pelabuhan Manokwari maupun Nabire menuju Pelabuhan Wasior.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom 2: Waktu Terbaik Berkunjung -->
+                    <div class="p-6 rounded-2xl bg-wondama-sand border border-slate-200/60">
+                        <div class="w-12 h-12 rounded-2xl bg-wondama-tosca text-white flex items-center justify-center text-xl mb-5 shadow">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">Waktu Terbaik Berkunjung</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Teluk Wondama beriklim tropis basah dan dapat dikunjungi sepanjang tahun karena perairannya terlindungi di dalam teluk.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-calendar-check text-wondama-forest mt-1"></i>
+                                <span><strong>April – November:</strong> Musim teduh terbaik untuk diving, snorkeling, dan island hopping.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-star text-wondama-gold mt-1"></i>
+                                <span><strong>25 Oktober:</strong> Perayaan bersejarah Hari Peradaban Orang Papua di Bukit Aitumeri, Miei.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom 3: Etika Budaya & Konservasi -->
+                    <div class="p-6 rounded-2xl bg-wondama-sand border border-slate-200/60">
+                        <div class="w-12 h-12 rounded-2xl bg-wondama-forest text-white flex items-center justify-center text-xl mb-5 shadow">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900 mb-3">Etika Budaya &amp; Konservasi</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-wondama-forest mt-1"></i>
+                                <span>Hormati aturan adat <strong>Sasi Laut</strong> dan mintalah izin melalui pemandu lokal sebelum memotret warga atau situs sakral.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-wondama-forest mt-1"></i>
+                                <span>Jaga jarak aman minimal 3–4 meter dan <strong>dilarang menyentuh</strong> Hiu Paus maupun terumbu karang.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-wondama-forest mt-1"></i>
+                                <span>Bawa kembali sampah plastik Anda dari pulau-pulau kecil ke Wasior.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. KONTAK & RESERVASI PELAKU WISATA LOKAL ==================== -->
+    <section id="kontak" class="py-20 lg:py-28 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Informasi Operator Wisata Lokal -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-wondama-gold/20 text-amber-800 font-semibold text-xs uppercase tracking-wider">
+                        Hubungi Pelaku Wisata Lokal
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        Rencanakan Perjalanan Anda Bersama Wondama Explorer
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Kami berbasis langsung di Wasior, Teluk Wondama. Tim kami siap membantu pengurusan tiket kapal/pesawat perintis lokal, izin masuk kawasan TNTC (SIMAKSI), hingga penyusunan jadwal wisata sesuai kebutuhan Anda.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-wondama-deep text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Basecamp &amp; Kantor Operasional</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Jl. Raya Miei - Wasior, Distrik Wasior, Kab. Teluk Wondama, Papua Barat 98362</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-wondama-tosca text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">WhatsApp &amp; Telepon Pemandu</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">+62 812-4800-1925 (Respon Cepat 07.00 – 21.00 WIT)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-wondama-forest text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Email Reservasi &amp; Kerja Sama</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">halo@wondamaexplorer.id</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir Pemesanan Paket Wisata Interaktif -->
+                <div class="lg:col-span-7 bg-wondama-sand p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-lg">
+                    <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">Formulir Reservasi &amp; Konsultasi Trip</h3>
+                    <p class="text-sm text-slate-500 mb-6">Isi detail rencana kunjungan Anda. Kami akan mengirimkan rincian itinerary dan estimasi biaya.</p>
+
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nama" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Nama Lengkap *</label>
+                                <input type="text" id="nama" name="nama" required placeholder="Contoh: Yohanes Rumayomi" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="whatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Nomor WhatsApp / Telepon *</label>
+                                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="paket-pilihan" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Pilihan Paket Wisata *</label>
+                                <select id="paket-pilihan" name="paket" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all">
+                                    <option value="Paket 3H2M Napak Tilas Peradaban & Bahari">Paket 3H2M Napak Tilas Peradaban &amp; Bahari</option>
+                                    <option value="Paket 4H3M Eksplorasi Surga TNTC & Whale Shark" selected>Paket 4H3M Eksplorasi Surga TNTC &amp; Whale Shark</option>
+                                    <option value="Paket Custom Ekowisata & Budaya">Paket Custom Ekowisata &amp; Budaya</option>
+                                    <option value="Sewa Speedboat & Pemandu Lokal Saja">Sewa Speedboat &amp; Pemandu Lokal Saja</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="tanggal" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Rencana Tanggal Keberangkatan *</label>
+                                <input type="date" id="tanggal" name="tanggal" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="peserta" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Jumlah Peserta (Orang) *</label>
+                                <input type="number" id="peserta" name="peserta" min="1" max="50" value="4" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="titik-kumpul" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Titik Kumpul (Meeting Point)</label>
+                                <select id="titik-kumpul" name="titik" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all">
+                                    <option value="Bandara / Pelabuhan Wasior">Bandara / Pelabuhan Wasior</option>
+                                    <option value="Manokwari (Bantuan Tiket ke Wasior)">Manokwari (Bantuan Tiket ke Wasior)</option>
+                                    <option value="Nabire (Bantuan Tiket ke Wasior)">Nabire (Bantuan Tiket ke Wasior)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="catatan" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Catatan Khusus / Minat Destinasi</label>
+                            <textarea id="catatan" name="catatan" rows="3" placeholder="Tuliskan jika ada permintaan khusus (misal: minat diving, pengamatan burung cenderawasih, kebutuhan makanan halal, dll.)" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-wondama-tosca focus:ring-2 focus:ring-wondama-tosca/20 outline-none text-sm transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-wondama-deep hover:bg-wondama-tosca text-white font-bold text-base transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kirim Permintaan Reservasi</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-300 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-wondama-gold flex items-center justify-center text-slate-950">
+                            <i class="fa-solid fa-compass text-lg"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white">WONDAMA EXPLORER</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Pelaku wisata lokal Kabupaten Teluk Wondama, Papua Barat. Menghubungkan wisatawan dunia dengan sejarah Tanah Peradaban dan kelestarian Taman Nasional Teluk Cenderawasih.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#tentang" class="hover:text-wondama-gold transition-colors">Tentang Tanah Peradaban</a></li>
+                        <li><a href="#destinasi" class="hover:text-wondama-gold transition-colors">Katalog Destinasi Alam &amp; Budaya</a></li>
+                        <li><a href="#paket" class="hover:text-wondama-gold transition-colors">Paket Open Trip &amp; Private</a></li>
+                        <li><a href="#panduan" class="hover:text-wondama-gold transition-colors">Panduan Akses Wasior</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Komitmen Ekowisata</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        Mendukung pariwisata berkelanjutan berbasis masyarakat adat di Distrik Wasior, Rumberpon, Roswar, dan Pegunungan Wondiboy.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#kontak" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-wondama-gold hover:text-slate-950 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#kontak" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-wondama-gold hover:text-slate-950 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="#kontak" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-wondama-gold hover:text-slate-950 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Wondama Explorer • Pelaku Wisata Lokal Kabupaten Teluk Wondama, Papua Barat.</p>
+                <p>Salam Lestari dari Tanah Peradaban Orang Papua.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL DESTINASI ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeDetailModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-wondama-tosca/15 text-wondama-deep text-xs font-bold mb-3">
+                Kategori
+            </span>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-slate-900 mb-3">
+                Judul Destinasi
+            </h3>
+            <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5">
+                Deskripsi lengkap destinasi.
+            </p>
+            <div class="p-4 rounded-2xl bg-wondama-sand border border-slate-200/80 mb-6">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Aktivitas &amp; Sorotan Lokal:</h4>
+                <ul id="modal-highlights" class="space-y-1.5 text-sm text-slate-600">
+                    <!-- Diisi via JS -->
+                </ul>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="closeDetailModal()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors">
+                    Tutup
+                </button>
+                <a href="#kontak" onclick="closeDetailModal()" class="flex-1 py-3 rounded-xl bg-wondama-deep hover:bg-wondama-tosca text-white font-bold text-sm text-center transition-colors">
+                    Tanya Trip ke Sini
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI RESERVASI (PENGGANTI ALERT) ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl relative">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-5">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">Permintaan Terkirim!</h3>
+            <p id="booking-summary-text" class="text-sm text-slate-600 leading-relaxed mb-6">
+                Terima kasih telah menghubungi Wondama Explorer. Tim pemandu lokal kami di Wasior akan segera menghubungi Anda melalui WhatsApp.
+            </p>
+            <button onclick="closeBookingModal()" class="w-full py-3.5 rounded-xl bg-wondama-deep hover:bg-wondama-tosca text-white font-bold text-sm transition-colors">
+                Selesai &amp; Kembali
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // 1. Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Filter Katalog Destinasi (Semua, Alam, Budaya)
+        function filterDestinations(category, clickedBtn) {
+            const cards = document.querySelectorAll('.dest-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update tampilan tombol aktif
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-wondama-deep', 'text-white', 'shadow-md');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            clickedBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            clickedBtn.classList.add('bg-wondama-deep', 'text-white', 'shadow-md');
+
+            // Tampilkan/Sembunyikan kartu sesuai kategori
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.classList.remove('hidden-card');
+                } else {
+                    card.classList.add('hidden-card');
+                }
+            });
+        }
+
+        // 3. Data & Modal Detail Destinasi
+        const destinationDetails = {
+            aitumeri: {
+                badge: 'Wisata Budaya & Sejarah',
+                title: 'Situs Sejarah Bukit Aitumeri (Miei)',
+                desc: 'Bukit Aitumeri di Kampung Miei adalah tempat bersejarah tempat Dominee Izaak Samuel Kijne membuka sekolah guru dan pendidikan modern pertama bagi orang Papua pada 25 Oktober 1925. Di puncak bukit terdapat monumen "Batu Peradaban" dengan nubuat terkenal tentang kebangkitan orang Papua.',
+                highlights: [
+                    'Melihat langsung Batu Peradaban & prasasti bersejarah I.S. Kijne',
+                    'Pemandangan panorama kota Wasior dan Teluk Wondama dari ketinggian',
+                    'Penjelasan sejarah langsung dari juru kunci dan tokoh adat setempat'
+                ]
+            },
+            rumberpon: {
+                badge: 'Wisata Alam & Bahari',
+                title: 'Taman Nasional Teluk Cenderawasih & Pulau Rumberpon',
+                desc: 'Pulau Rumberpon merupakan pulau terbesar di kawasan Teluk Wondama yang memiliki ekosistem lengkap: terumbu karang dangkal yang jernih, hutan bakau, padang savana, dan pantai pasir putih sepanjang berkilometer.',
+                highlights: [
+                    'Snorkeling di taman karang alami dengan jarak pandang air sangat jernih',
+                    'Pengamatan kawanan rusa liar di padang savana saat sore hari',
+                    'Menginap di homestay ramah lingkungan milik masyarakat lokal Rumberpon'
+                ]
+            },
+            whaleshark: {
+                badge: 'Wisata Alam & Bahari',
+                title: 'Wisata Hiu Paus (Whale Shark) Perairan Wondama',
+                desc: 'Perairan selatan Teluk Wondama hingga Kwatisore dikenal dunia sebagai salah satu habitat alami Hiu Paus (Rhincodon typus). Raksasa lembut pemakan plankton ini kerap mendekat ke bagan-bagan apung nelayan setempat.',
+                highlights: [
+                    'Berenang dan freediving berdampingan dengan Hiu Paus di laut terbuka',
+                    'Pendampingan pemandu bersertifikat untuk menjaga etika konservasi',
+                    'Berinteraksi dengan nelayan bagan tradisional Wondama'
+                ]
+            },
+            roswar: {
+                badge: 'Wisata Alam & Bahari',
+                title: 'Pulau Roswar & Pulau Nusrowi',
+                desc: 'Terletak di bagian utara Teluk Wondama, gugusan Pulau Roswar dan Nusrowi menyuguhkan lanskap pulau tropis yang tenang dengan dinding karang curam dan keanekaragaman biota laut tingkat tinggi.',
+                highlights: [
+                    'Spot snorkeling dan scuba diving kelas dunia yang masih alami',
+                    'Menjelajahi teluk-teluk kecil tersembunyi dengan perahu tradisional',
+                    'Menikmati hidangan laut segar hasil tangkapan nelayan setempat'
+                ]
+            },
+            wondiboy: {
+                badge: 'Wisata Alam & Ekowisata Hutan',
+                title: 'Air Terjun Wosimi & Pegunungan Wondiboy',
+                desc: 'Cagar Alam Pegunungan Wondiboy membentang megah di belakang kota Wasior, menyimpan kekayaan flora dan fauna endemik Papua serta aliran sungai jernih yang bermuara ke Teluk Wondama.',
+                highlights: [
+                    'Trekking menyusuri hutan hujan tropis menuju Air Terjun Wosimi',
+                    'Pengamatan burung Cenderawasih Kuning Kecil (Paradisaea minor) di pagi hari',
+                    'Mengenal tanaman obat tradisional bersama pemandu rimba Wondama'
+                ]
+            },
+            budaya: {
+                badge: 'Wisata Budaya & Kearifan Lokal',
+                title: 'Kampung Adat & Tradisi Budaya Wondama',
+                desc: 'Masyarakat Wondama memiliki warisan seni dan kearifan lingkungan yang kuat. Pengunjung dapat berinteraksi hangat dengan warga kampung untuk mempelajari tradisi leluhur yang masih hidup hingga kini.',
+                highlights: [
+                    'Menyaksikan Tarian Tumbu Tanah (tarian lingkar persaudaraan khas Papua)',
+                    'Belajar menganyam Noken dari serat kulit kayu bersama mama-mama Papua',
+                    'Memahami sistem hukum adat Sasi Laut dalam menjaga kelestarian ikan'
+                ]
+            }
+        };
+
+        function openDetailModal(key) {
+            const data = destinationDetails[key];
+            if (!data) return;
+
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+
+            const listContainer = document.getElementById('modal-highlights');
+            listContainer.innerHTML = '';
+            data.highlights.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2';
+                li.innerHTML = `<i class="fa-solid fa-check text-wondama-tosca mt-1"></i><span>${item}</span>`;
+                listContainer.appendChild(li);
+            });
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 4. Pilih Paket Wisata Langsung ke Form Reservasi
+        function selectPackageAndScroll(packageName) {
+            const selectEl = document.getElementById('paket-pilihan');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === packageName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5. Penanganan Form Reservasi & Modal Konfirmasi
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const paket = document.getElementById('paket-pilihan').value;
+            const peserta = document.getElementById('peserta').value;
+            const tanggal = document.getElementById('tanggal').value;
+
+            const summaryText = `Terima kasih, Kak ${nama}! Permintaan reservasi untuk "${paket}" (${peserta} peserta, rencana tanggal ${tanggal}) telah kami catat. Pemandu lokal Wondama Explorer di Wasior akan segera menghubungi WhatsApp Anda.`;
+            
+            document.getElementById('booking-summary-text').textContent = summaryText;
+            
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            event.target.reset();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Set tanggal minimum hari ini pada input tanggal
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('tanggal');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+    </script>
+</body>
+</html>
